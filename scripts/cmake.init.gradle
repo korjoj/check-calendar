@@ -1,0 +1,13 @@
+// 이 PC에서 C++ 빌드가 되도록 하는 설정
+allprojects { project ->
+    ['com.android.application', 'com.android.library'].each { id ->
+        project.plugins.withId(id) {
+            project.androidComponents.finalizeDsl { dsl ->
+                // AGP 기본값인 3.22.1은 이 PC에서 실행되지 않는다
+                dsl.externalNativeBuild.cmake.version = '3.30.5'
+                // Windows의 260자 경로 제한을 넘지 않도록 긴 중간 파일 경로를 줄인다
+                dsl.defaultConfig.externalNativeBuild.cmake.arguments.add('-DCMAKE_OBJECT_PATH_MAX=220')
+            }
+        }
+    }
+}

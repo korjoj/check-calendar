@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="ko">
+  <head>
+    <meta charset="utf-8" />
+    <title>%WEB_TITLE%</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="description" content="하루하루 체크하고 메모하는 단순한 캘린더" />
+    <meta name="theme-color" content="#F7F5F2" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#17161B" media="(prefers-color-scheme: dark)" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-title" content="%WEB_TITLE%" />
+    <meta property="og:title" content="%WEB_TITLE%" />
+    <meta property="og:description" content="하루하루 체크하고 메모하는 단순한 캘린더" />
+    <link rel="manifest" href="manifest.json" />
+    <link rel="apple-touch-icon" href="apple-touch-icon.png" />
+    <style id="expo-reset">
+      html,
+      body,
+      #root {
+        height: 100%;
+      }
+      body {
+        margin: 0;
+        overflow: hidden;
+        background: #f7f5f2;
+        -webkit-touch-callout: none;
+      }
+      #root {
+        display: flex;
+      }
+      @media (prefers-color-scheme: dark) {
+        body {
+          background: #17161b;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <noscript>이 앱을 사용하려면 JavaScript를 켜야 합니다.</noscript>
+    <div id="root"></div>
+  </body>
+</html>

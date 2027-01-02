@@ -13,6 +13,7 @@ import {
   shiftMonth,
   toggleCheck,
 } from './src/calendar';
+import { BackupSheet } from './src/components/BackupSheet';
 import { CalendarSheet } from './src/components/CalendarSheet';
 import { Icon } from './src/components/Icon';
 import { MemoSheet } from './src/components/MemoSheet';
@@ -21,7 +22,7 @@ import { Button } from './src/components/Sheet';
 import { useTheme } from './src/theme';
 import { useAppData } from './src/useAppData';
 
-type Editing = { type: 'new' } | { type: 'edit' } | { type: 'memo'; date: string } | null;
+type Editing = { type: 'new' } | { type: 'edit' } | { type: 'memo'; date: string } | { type: 'backup' } | null;
 
 const thisMonth = (): Month => {
   const now = new Date();
@@ -54,6 +55,12 @@ function Main() {
   const now = thisMonth();
   const isThisMonth = month.year === now.year && month.month === now.month;
   const close = () => setEditing(null);
+
+  const backupLink = (
+    <Pressable accessibilityRole="button" onPress={() => setEditing({ type: 'backup' })} style={styles.link}>
+      <Text style={[styles.linkText, { color: theme.sub }]}>백업 · 복원</Text>
+    </Pressable>
+  );
 
   // 좌우로 밀어서 월 이동
   const swipe = useMemo(
@@ -168,6 +175,7 @@ function Main() {
               />
             </View>
             <Text style={[styles.hint, { color: theme.sub }]}>날짜를 길게 누르면 메모를 쓸 수 있어요</Text>
+            {backupLink}
           </ScrollView>
         </>
       ) : (
@@ -182,6 +190,7 @@ function Main() {
             textColor={theme.card}
             onPress={() => setEditing({ type: 'new' })}
           />
+          {backupLink}
         </View>
       )}
 
@@ -198,6 +207,17 @@ function Main() {
           theme={theme}
           onDone={(text) => {
             update((d) => setMemo(d, calendar.id, editing.date, text));
+            close();
+          }}
+        />
+      )}
+      {editing?.type === 'backup' && (
+        <BackupSheet
+          data={data}
+          theme={theme}
+          onClose={close}
+          onRestore={(restored) => {
+            update(() => restored);
             close();
           }}
         />
@@ -262,5 +282,7 @@ const styles = StyleSheet.create({
   year: { fontSize: 15, fontWeight: '500' },
   todayButton: { borderRadius: 14, paddingHorizontal: 12, paddingVertical: 6 },
   todayText: { fontSize: 13, fontWeight: '600' },
-  hint: { textAlign: 'center', fontSize: 13, padding: 16 },
+  hint: { textAlign: 'center', fontSize: 13, paddingHorizontal: 16, paddingTop: 16, paddingBottom: 4 },
+  link: { alignSelf: 'center', minHeight: 44, paddingHorizontal: 16, justifyContent: 'center' },
+  linkText: { fontSize: 14, fontWeight: '600', textDecorationLine: 'underline' },
 });
